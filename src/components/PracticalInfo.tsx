@@ -28,7 +28,7 @@ export function PracticalInfo({ service }: { service: PracticalDetails }) {
         {service.schedule && (
           <div className="flex items-baseline justify-between gap-4 rounded-2xl bg-white px-5 py-3 ring-2 ring-ink">
             <dt>Horaire</dt>
-            <dd className="text-right text-lg font-extrabold">{service.schedule}</dd>
+            <dd className="text-right text-lg font-extrabold text-balance">{service.schedule}</dd>
           </div>
         )}
         {service.location && (
