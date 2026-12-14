@@ -48,7 +48,7 @@ ${locations.map((location) => `- ${location.name}, ${location.street}, ${locatio
 - Rendez-vous : en ligne sur ${booking} ou par téléphone au ${phone.display}.
 - Annulation : ${cancellationPolicy}
 - Contact : ${email}, ${phone.display}.
-- Cours de yoga : ${yoga.duration}, ${yoga.price}, réservation par e-mail ou par téléphone.
+- Cours de yoga : ${yoga.schedule.toLowerCase()} au ${yoga.location.name} (${yoga.location.city}), ${yoga.duration}, ${yoga.price}, réservation par e-mail ou par téléphone.
 
 ## Consultations
 

@@ -10,8 +10,7 @@ export const Route = createFileRoute("/yoga")({
   head: () =>
     pageHead({
       title: "Cours de yoga - Camille Paquot",
-      description:
-        "Cours collectifs de Viniyoga à Bruxelles : postures, respiration et relaxation, accessibles sans prérequis.",
+      description: `Cours collectifs de Viniyoga ${yoga.schedule.toLowerCase()} à ${yoga.location.city} : postures, respiration et relaxation, accessibles sans prérequis.`,
       ogImage: {
         title: "Cours de Viniyoga",
         subtitle: "Postures, respiration et relaxation, sans prérequis.",
