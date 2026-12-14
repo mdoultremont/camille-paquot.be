@@ -52,16 +52,14 @@ export function renderFlyer(
     ctx.fillStyle = color;
     ctx.fill();
   };
-  const text = (
+  const fitLines = (
     value: string,
-    b: Box,
+    bw: number,
+    bh: number,
     size: number,
     weight = 400,
-    align: CanvasTextAlign = "left",
-    color = INK,
     singleLine = false,
   ) => {
-    const [x, y, bw, bh] = b.map((v, i) => v * (i % 2 ? h : w));
     let fontSize = size * w;
     let lines: string[] = [];
     const wrap = () => {
@@ -102,6 +100,19 @@ export function renderFlyer(
       fontSize *= 0.94;
       wrap();
     }
+    return { fontSize, lines };
+  };
+  const text = (
+    value: string,
+    b: Box,
+    size: number,
+    weight = 400,
+    align: CanvasTextAlign = "left",
+    color = INK,
+    singleLine = false,
+  ) => {
+    const [x, y, bw, bh] = b.map((v, i) => v * (i % 2 ? h : w));
+    const { fontSize, lines } = fitLines(value, bw, bh, size, weight, singleLine);
     ctx.save();
     ctx.beginPath();
     ctx.rect(x, y, bw, bh);
@@ -168,9 +179,30 @@ export function renderFlyer(
   ellipse(...l.lilac, background.lilac);
   rounded(l.schedule, 0.09, background.pill);
   const [sx, sy, sw, sh] = l.schedule;
+  const pillX = sx * w;
+  const pillY = sy * h;
+  const pillW = sw * w;
+  const pillH = sh * h;
+  const iconSize = Math.min(w * 0.068, pillH * 0.56);
+  const iconGap = w * 0.026;
+  const padX = w * 0.038;
+  const padY = pillH * 0.16;
+  const maxTextW = Math.max(1, pillW - 2 * padX - iconSize - iconGap);
+  const maxTextH = Math.max(1, pillH - 2 * padY);
+  const { fontSize: schedSize, lines: schedLines } = fitLines(
+    content.schedule,
+    maxTextW,
+    maxTextH,
+    0.036,
+    400,
+  );
+  ctx.font = `400 ${schedSize}px Gabarito`;
+  const schedTextW = Math.max(0, ...schedLines.map((line) => ctx.measureText(line).width));
+  const groupW = iconSize + iconGap + schedTextW;
+  const groupX = pillX + (pillW - groupW) / 2;
   ctx.save();
-  ctx.translate((sx + 0.045) * w, (sy + sh * 0.3) * h);
-  ctx.scale(w * 0.07, w * 0.07);
+  ctx.translate(groupX, pillY + (pillH - iconSize) / 2);
+  ctx.scale(iconSize, iconSize);
   ctx.strokeStyle = INK;
   ctx.lineWidth = 0.045;
   ctx.lineCap = "round";
@@ -187,7 +219,21 @@ export function renderFlyer(
       ctx.fill();
     }
   ctx.restore();
-  text(content.schedule, [sx + 0.15, sy + sh * 0.28, sw - 0.17, sh * 0.58], 0.036, 400, "center");
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pillX, pillY, pillW, pillH);
+  ctx.clip();
+  ctx.font = `400 ${schedSize}px Gabarito`;
+  ctx.fillStyle = INK;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  const capH = schedSize * 0.72;
+  const lineStep = schedSize * 1.13;
+  const schedTextH = capH + (schedLines.length - 1) * lineStep;
+  const textCenterX = groupX + iconSize + iconGap + schedTextW / 2;
+  const firstBaselineY = pillY + (pillH - schedTextH) / 2 + capH;
+  schedLines.forEach((line, i) => ctx.fillText(line, textCenterX, firstBaselineY + i * lineStep));
+  ctx.restore();
   const [hx, hy, hw] = l.highlight;
   ctx.save();
   ctx.translate((hx + hw / 2) * w, hy * h - w * 0.045);
