@@ -1,3 +1,5 @@
+import { pepsPerinat } from "@/constants";
+
 // Yoga classes are presented apart from the consultations: own page, own home section.
 export const yoga = {
   theme: { background: "bg-sky", shape: "pebble", shapeColor: "bg-mustard" },
@@ -17,6 +19,8 @@ export const yoga = {
     title: "À propos de ma formation",
     text: "Je suis actuellement en formation à l’enseignement du Viniyoga chez Mitra ASBL. Les cours que je propose sont supervisés par mon professeur, afin de vous accompagner dans une pratique adaptée, progressive et respectueuse des principes du Viniyoga.",
   },
+  schedule: "Tous les mardis de 12\u00a0h\u00a015 à 13\u00a0h\u00a015",
+  location: pepsPerinat,
   duration: "1 h",
   price: "15 €",
   cancellation: "24 h à l’avance",

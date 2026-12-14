@@ -40,7 +40,7 @@ export const faq = [
   },
   {
     question: "Comment prendre rendez-vous ?",
-    answer: `Les consultations se réservent en ligne sur ${new URL(booking).host}, ou par téléphone au ${phone.display}. Pour les cours de Yoga, la réservation se fait par e-mail à ${email} ou par téléphone.`,
+    answer: `Les consultations se réservent en ligne sur ${new URL(booking).host}, ou par téléphone au ${phone.display}. Pour les cours de yoga (${yoga.schedule.toLowerCase()}, au ${yoga.location.name} à ${yoga.location.city}), la réservation se fait par e-mail à ${email} ou par téléphone.`,
   },
   {
     question: "Faut-il une prescription médicale pour consulter une psychologue ?",

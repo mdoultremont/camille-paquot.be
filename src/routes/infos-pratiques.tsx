@@ -127,8 +127,8 @@ function Page() {
           </p>
           <BookingLink className="mt-5" />
           <p className="mt-6 text-lg">
-            Pour les cours de Yoga, la prise de rendez-vous se fait directement par mail ou par
-            téléphone.
+            Pour les cours de yoga ({yoga.schedule.toLowerCase()}, au {yoga.location.name}), la
+            prise de rendez-vous se fait directement par mail ou par téléphone.
           </p>
         </div>
         <div className={`${panel} bg-lilac`}>

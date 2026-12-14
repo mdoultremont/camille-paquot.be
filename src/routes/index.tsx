@@ -72,6 +72,9 @@ function Page() {
           <div className="relative max-w-xl">
             <Heading level={2}>{yoga.title}</Heading>
             <p className="mt-3 text-lg">{yoga.homeIntro}</p>
+            <p className="mt-2 font-semibold">
+              {yoga.schedule} · {yoga.location.name}, {yoga.location.city}
+            </p>
           </div>
           <ButtonLink to="/yoga" className="relative">
             Découvrir les cours

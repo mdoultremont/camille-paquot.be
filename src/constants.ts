@@ -23,7 +23,7 @@ type OpeningHours = { day: Day; opens: string; closes: string };
 type Day = keyof typeof dayNames;
 const dayNames = { Monday: "lundi", Tuesday: "mardi", Thursday: "jeudi" } as const;
 
-type Location = {
+export type Location = {
   name: string;
   street: string;
   postalCode: string;
@@ -34,21 +34,23 @@ type Location = {
   published: boolean;
 };
 
+export const pepsPerinat: Location = {
+  name: "Centre Pep’s Périnat",
+  street: "Avenue de Tervuren 412",
+  postalCode: "1150",
+  city: "Woluwe-Saint-Pierre",
+  region: "Bruxelles",
+  url: "https://www.centrepepsperinat.be/",
+  hours: [
+    { day: "Tuesday", opens: "09:00", closes: "16:00" },
+    { day: "Thursday", opens: "09:00", closes: "13:00" },
+  ],
+  published: true,
+};
+
 // A centre stays unpublished until Camille confirms she consults there.
 const allLocations: Location[] = [
-  {
-    name: "Centre Pep’s Périnat",
-    street: "Avenue de Tervuren 412",
-    postalCode: "1150",
-    city: "Woluwe-Saint-Pierre",
-    region: "Bruxelles",
-    url: "https://www.centrepepsperinat.be/",
-    hours: [
-      { day: "Tuesday", opens: "09:00", closes: "18:00" },
-      { day: "Thursday", opens: "09:00", closes: "12:00" },
-    ],
-    published: true,
-  },
+  pepsPerinat,
   {
     name: "Centre Périnatal du Brabant Wallon",
     street: "Rue Dernier Patard 1",
@@ -64,10 +66,11 @@ const allLocations: Location[] = [
 export const locations = allLocations.filter((location) => location.published);
 
 function hour(time: string) {
-  return `${Number(time.slice(0, 2))}\u00a0h${time.slice(3) === "00" ? "" : time.slice(3)}`;
+  const minutes = time.slice(3);
+  return `${Number(time.slice(0, 2))}\u00a0h${minutes === "00" ? "" : `\u00a0${minutes}`}`;
 }
 
-// "Mardi de 9 h à 18 h, jeudi de 9 h à 12 h"
+// "Mardi de 9 h à 16 h, jeudi de 9 h à 13 h"
 export function schedule(hours: readonly OpeningHours[]) {
   const text = hours
     .map(({ day, opens, closes }) => `${dayNames[day]} de ${hour(opens)} à ${hour(closes)}`)

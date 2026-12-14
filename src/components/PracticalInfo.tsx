@@ -1,9 +1,12 @@
-import { email, payment, phone } from "@/constants";
+import { email, payment, phone, type Location } from "@/constants";
 import { BookingLink } from "@/components/BookingLink";
 import { Button } from "@/components/Button";
 import { Heading } from "@/components/Heading";
+import { TextAnchor } from "@/components/TextLink";
 
 export type PracticalDetails = {
+  schedule?: string;
+  location?: Pick<Location, "name" | "street" | "postalCode" | "city" | "url">;
   duration: string;
   price: string;
   cancellation: string;
@@ -22,6 +25,30 @@ export function PracticalInfo({ service }: { service: PracticalDetails }) {
         Infos pratiques
       </Heading>
       <dl className="space-y-3">
+        {service.schedule && (
+          <div className="flex items-baseline justify-between gap-4 rounded-2xl bg-white px-5 py-3 ring-2 ring-ink">
+            <dt>Horaire</dt>
+            <dd className="text-right text-lg font-extrabold">{service.schedule}</dd>
+          </div>
+        )}
+        {service.location && (
+          <div className="flex items-baseline justify-between gap-4 rounded-2xl bg-white px-5 py-3 ring-2 ring-ink">
+            <dt>Lieu</dt>
+            <dd className="text-right">
+              <TextAnchor
+                href={service.location.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg"
+              >
+                {service.location.name}
+              </TextAnchor>
+              <span className="block text-sm text-ink-soft">
+                {service.location.street}, {service.location.postalCode} {service.location.city}
+              </span>
+            </dd>
+          </div>
+        )}
         {rows.map(([term, value]) => (
           <div
             key={term}
