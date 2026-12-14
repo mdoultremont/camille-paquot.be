@@ -3,14 +3,13 @@ import { encode } from "uqr";
 import { Container } from "@/components/Container";
 import { Heading } from "@/components/Heading";
 import {
-  DEFAULT_CONTENT,
   DEFAULT_PHOTO,
   PHOTO_ASPECT_RATIO,
   FLYER_BACKGROUNDS,
   FLYER_FORMATS,
-  FLYER_PRESETS,
   type FlyerContent,
 } from "./model";
+import { useFlyerDraft } from "./useFlyerDraft";
 import { renderFlyer } from "./render";
 import { download, flyerFilename, jpegBlob, pdfBlob } from "./export";
 
@@ -61,9 +60,7 @@ const controlClass =
   "rounded-full border border-ink/25 px-4 py-2 font-semibold focus-visible:outline-mustard disabled:opacity-50";
 
 export function FlyerTool() {
-  const [content, setContent] = useState<FlyerContent>(DEFAULT_CONTENT);
-  const [formatId, setFormatId] = useState("a4");
-  const [backgroundId, setBackgroundId] = useState("cream");
+  const { draft: content, updateDraft, saveDraft } = useFlyerDraft();
   const [file, setFile] = useState<File | null>(null);
   const [photo, setPhoto] = useState<ImageBitmap | null>(null);
   const [error, setError] = useState("");
@@ -71,8 +68,8 @@ export function FlyerTool() {
   const ready = photo !== null;
   const canvas = useRef<HTMLCanvasElement>(null);
   const upload = useRef<HTMLInputElement>(null);
-  const format = FLYER_FORMATS.find((item) => item.id === formatId)!;
-  const background = FLYER_BACKGROUNDS.find((item) => item.id === backgroundId)!;
+  const format = FLYER_FORMATS.find((item) => item.id === content.formatId)!;
+  const background = FLYER_BACKGROUNDS.find((item) => item.id === content.backgroundId)!;
   const { qr, qrError } = useMemo(() => {
     const value = content.qrUrl.trim();
     if (!value) return { qr: null, qrError: "" };
@@ -164,31 +161,15 @@ export function FlyerTool() {
       </p>
       <div className="mt-6 grid items-start gap-6 lg:mt-10 lg:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <form className="min-w-0 space-y-8" onSubmit={(event) => event.preventDefault()}>
-          <fieldset>
-            <legend className="mb-3 text-xl font-bold">Partir d’un cours</legend>
-            <div className="flex flex-wrap gap-2">
-              {FLYER_PRESETS.map((preset) => (
-                <button
-                  type="button"
-                  key={preset.label}
-                  className={`${controlClass} ${content.place === preset.place ? "bg-ink text-white" : "bg-white"}`}
-                  onClick={() =>
-                    setContent({ ...content, place: preset.place, schedule: preset.schedule })
-                  }
-                >
-                  {preset.label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
           <fieldset className="space-y-4">
             <legend className="mb-3 text-xl font-bold">Format et papier</legend>
             <label className="block">
               Format
               <select
                 className={inputClass}
-                value={formatId}
-                onChange={(event) => setFormatId(event.target.value)}
+                value={content.formatId}
+                onBlur={saveDraft}
+                onChange={(event) => updateDraft({ formatId: event.target.value })}
               >
                 {FLYER_FORMATS.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -202,9 +183,10 @@ export function FlyerTool() {
                 <button
                   key={item.id}
                   type="button"
-                  aria-pressed={backgroundId === item.id}
-                  onClick={() => setBackgroundId(item.id)}
-                  className={`${controlClass} ${backgroundId === item.id ? "ring-2 ring-ink" : ""} ${{ cream: "bg-[#faf6ef]", sage: "bg-[#e9eee3]", sky: "bg-[#e9f0f4]", lilac: "bg-[#f1eaf3]" }[item.id]}`}
+                  aria-pressed={content.backgroundId === item.id}
+                  onBlur={saveDraft}
+                  onClick={() => updateDraft({ backgroundId: item.id })}
+                  className={`${controlClass} ${content.backgroundId === item.id ? "ring-2 ring-ink" : ""} ${{ cream: "bg-[#faf6ef]", sage: "bg-[#e9eee3]", sky: "bg-[#e9f0f4]", lilac: "bg-[#f1eaf3]" }[item.id]}`}
                 >
                   {item.label}
                 </button>
@@ -264,9 +246,9 @@ export function FlyerTool() {
                 <input
                   className={inputClass}
                   value={value}
+                  onBlur={saveDraft}
                   onChange={(event) =>
-                    setContent({
-                      ...content,
+                    updateDraft({
                       title:
                         index === 0
                           ? [event.target.value, content.title[1]]
@@ -288,20 +270,18 @@ export function FlyerTool() {
                       rows={2}
                       className={inputClass}
                       value={content[field.key]}
-                      onChange={(event) =>
-                        setContent({ ...content, [field.key]: event.target.value })
-                      }
+                      onBlur={saveDraft}
+                      onChange={(event) => updateDraft({ [field.key]: event.target.value })}
                     />
                   ) : (
                     <input
                       type={field.key === "qrUrl" ? "url" : "text"}
                       className={inputClass}
                       value={content[field.key]}
+                      onBlur={saveDraft}
                       aria-invalid={field.key === "qrUrl" && !!qrError}
                       aria-describedby={field.key === "qrUrl" ? "qr-hint qr-error" : undefined}
-                      onChange={(event) =>
-                        setContent({ ...content, [field.key]: event.target.value })
-                      }
+                      onChange={(event) => updateDraft({ [field.key]: event.target.value })}
                     />
                   )}
                 </label>
