@@ -1,5 +1,3 @@
-import { phone } from "../../constants.ts";
-
 export type FlyerContent = {
   title: [string, string];
   place: string;
@@ -179,30 +177,4 @@ export const FLYER_BACKGROUNDS = [
   },
 ];
 export type FlyerBackground = (typeof FLYER_BACKGROUNDS)[number];
-export const FLYER_PRESETS = [
-  {
-    label: "Woluwé",
-    place: "au Centre Pep’s\nPérinat Woluwé",
-    schedule: "Les mardis\nde 12h15 à 13h15",
-  },
-  {
-    label: "Brabant Wallon",
-    place: "au Centre périnatal\ndu Brabant Wallon",
-    schedule: "Les vendredis\nde 12h à 13h",
-  },
-];
-export const DEFAULT_CONTENT: FlyerContent = {
-  title: ["Cours de", "Viniyoga"],
-  place: FLYER_PRESETS[0].place,
-  schedule: FLYER_PRESETS[0].schedule,
-  highlight: "Accessible à tou.t.es.",
-  note: "Pas de prérequis\nnécessaire.",
-  contactLabel: "Info et inscription",
-  contactName: "Camille Paquot",
-  contactPhone: phone.display,
-  qrUrl: "https://camille-paquot.be/yoga",
-  qrLabel: "Plus d’informations\nvia ce lien :",
-  signatureName: "Camille Paquot",
-  signatureRole: "psychologue clinicienne\net professeure de Yoga",
-};
 export const DEFAULT_PHOTO = "/images/tools/viniyoga-default.jpg";
