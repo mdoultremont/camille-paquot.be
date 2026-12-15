@@ -258,42 +258,70 @@ export function renderFlyer(
   );
   rounded(l.contact, 0.045, INK);
   const [cx, cy, cw, ch] = l.contact;
-  text(
-    content.contactLabel,
-    [cx + 0.025, cy + ch * 0.12, cw - 0.05, ch * 0.21],
-    0.03,
-    400,
-    "center",
-    "#ffffff",
+  const contactX = cx * w;
+  const contactY = cy * h;
+  const contactW = cw * w;
+  const contactH = ch * h;
+  const labelMaxW = Math.max(1, contactW - w * 0.05);
+  const hasContactLabel = content.contactLabel.trim().length > 0;
+  const { fontSize: labelSize, lines: labelLines } = hasContactLabel
+    ? fitLines(content.contactLabel, labelMaxW, contactH * 0.34, 0.03, 400)
+    : { fontSize: 0, lines: [] };
+  const phoneIconSize = Math.min(w * 0.032, contactH * 0.27);
+  const phoneIconGap = w * 0.015;
+  const phoneMaxW = Math.max(1, labelMaxW - phoneIconSize - phoneIconGap);
+  const phoneTargetPx = Math.min(0.035 * w, contactH * 0.32);
+  ctx.font = `600 ${phoneTargetPx}px Gabarito`;
+  const rawPhoneW = ctx.measureText(content.contactPhone).width;
+  const phoneSizePx = Math.max(
+    phoneTargetPx * 0.55,
+    rawPhoneW > 0
+      ? Math.min(phoneTargetPx, phoneTargetPx * (phoneMaxW / rawPhoneW))
+      : phoneTargetPx,
   );
-  text(
-    content.contactName,
-    [cx + 0.022, cy + ch * 0.38, cw - 0.044, ch * 0.25],
-    0.037,
-    700,
-    "center",
-    "#ffffff",
-  );
-  ctx.font = `${0.034 * w}px Gabarito`;
-  const phoneSize = Math.max(
-    0.034 * 0.6,
-    Math.min(0.034, (cw - 0.1) / (ctx.measureText(content.contactPhone).width / (0.034 * w))),
-  );
-  ctx.font = `${phoneSize * w}px Gabarito`;
-  const phoneWidth = Math.min(cw - 0.1, ctx.measureText(content.contactPhone).width / w);
-  const phoneX = cx + (cw - phoneWidth - 0.05) / 2;
+  ctx.font = `600 ${phoneSizePx}px Gabarito`;
+  const phoneWidthPx = Math.min(phoneMaxW, ctx.measureText(content.contactPhone).width);
+  const labelCapH = labelSize * 0.72;
+  const labelLineStep = labelSize * 1.13;
+  const labelBlockH = hasContactLabel ? labelCapH + (labelLines.length - 1) * labelLineStep : 0;
+  const phoneCapH = phoneSizePx * 0.72;
+  const phoneRowH = Math.max(phoneIconSize, phoneCapH);
+  const contactGap = hasContactLabel ? Math.min(w * 0.022, contactH * 0.16) : 0;
+  const contactStackH = labelBlockH + contactGap + phoneRowH;
+  const contactStackTop = contactY + (contactH - contactStackH) / 2;
+  if (hasContactLabel) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(contactX + w * 0.025, contactY, labelMaxW, contactH);
+    ctx.clip();
+    ctx.font = `400 ${labelSize}px Gabarito`;
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    labelLines.forEach((line, i) =>
+      ctx.fillText(line, contactX + contactW / 2, contactStackTop + labelCapH + i * labelLineStep),
+    );
+    ctx.restore();
+  }
+  const phoneGroupW = phoneIconSize + (phoneWidthPx > 0 ? phoneIconGap + phoneWidthPx : 0);
+  const phoneGroupX = contactX + (contactW - phoneGroupW) / 2;
+  const phoneRowCenterY = contactStackTop + labelBlockH + contactGap + phoneRowH / 2;
   ctx.save();
   ctx.beginPath();
-  ctx.rect((phoneX + 0.05) * w, (cy + ch * 0.69) * h, phoneWidth * w, ch * 0.24 * h);
+  ctx.rect(phoneGroupX + phoneIconSize + phoneIconGap, contactY, phoneMaxW, contactH);
   ctx.clip();
+  ctx.font = `600 ${phoneSizePx}px Gabarito`;
   ctx.fillStyle = "#fff";
   ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillText(content.contactPhone, (phoneX + 0.05) * w, (cy + ch * 0.69) * h);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(
+    content.contactPhone,
+    phoneGroupX + phoneIconSize + phoneIconGap,
+    phoneRowCenterY + phoneCapH / 2,
+  );
   ctx.restore();
   ctx.save();
-  ctx.translate(phoneX * w, (cy + ch * 0.67) * h);
-  const phoneIconSize = Math.min(w * 0.036, ch * h * 0.21);
+  ctx.translate(phoneGroupX, phoneRowCenterY - phoneIconSize * 0.54);
   ctx.scale(phoneIconSize, phoneIconSize);
   ctx.fillStyle = "#fff";
   ctx.fill(
