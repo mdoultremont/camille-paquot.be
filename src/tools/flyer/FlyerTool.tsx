@@ -35,7 +35,6 @@ const groups: {
     label: "Contact",
     fields: [
       { key: "contactLabel", label: "Titre du contact" },
-      { key: "contactName", label: "Nom du contact" },
       { key: "contactPhone", label: "Téléphone" },
     ],
   },

@@ -5,7 +5,6 @@ export type FlyerContent = {
   highlight: string;
   note: string;
   contactLabel: string;
-  contactName: string;
   contactPhone: string;
   qrUrl: string;
   qrLabel: string;
@@ -51,7 +50,7 @@ const standard: FlyerLayout = {
   schedule: [0.565, 0.345, 0.42, 0.104],
   highlight: [0.65, 0.51, 0.31, 0.04],
   note: [0.67, 0.56, 0.28, 0.06],
-  contact: [0.64, 0.642, 0.34, 0.12],
+  contact: [0.64, 0.655, 0.34, 0.092],
   qr: [0.17, 0.843, 0.16, 0.114],
   qrLabel: [0.37, 0.85, 0.24, 0.05],
   signature: [0.56, 0.895, 0.41, 0.075],
@@ -69,7 +68,7 @@ const tall: FlyerLayout = {
   schedule: [0.55, 0.33, 0.43, 0.075],
   highlight: [0.64, 0.48, 0.33, 0.03],
   note: [0.65, 0.52, 0.31, 0.05],
-  contact: [0.64, 0.62, 0.34, 0.102],
+  contact: [0.64, 0.628, 0.34, 0.078],
   qr: [0.17, 0.785, 0.2, 0.1],
   qrLabel: [0.43, 0.79, 0.4, 0.055],
   signature: [0.2, 0.9, 0.6, 0.07],
@@ -85,7 +84,7 @@ const compact: FlyerLayout = {
   schedule: [0.55, 0.395, 0.43, 0.11],
   highlight: [0.6, 0.565, 0.36, 0.03],
   note: [0.62, 0.61, 0.32, 0.05],
-  contact: [0.61, 0.69, 0.37, 0.1],
+  contact: [0.61, 0.696, 0.37, 0.088],
   qr: [0.17, 0.835, 0.15, 0.13],
   qrLabel: [0.36, 0.84, 0.23, 0.065],
   signature: [0.56, 0.895, 0.41, 0.075],

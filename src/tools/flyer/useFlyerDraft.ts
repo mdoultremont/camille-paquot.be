@@ -14,7 +14,6 @@ const emptyDraft: FlyerDraft = {
   highlight: "",
   note: "",
   contactLabel: "",
-  contactName: "",
   contactPhone: "",
   qrUrl: "",
   qrLabel: "",
@@ -36,7 +35,21 @@ function readDraft(): FlyerDraft {
       FLYER_FORMATS.some(({ id }) => id === draft.formatId) &&
       FLYER_BACKGROUNDS.some(({ id }) => id === draft.backgroundId)
     ) {
-      return draft;
+      return {
+        formatId: draft.formatId,
+        backgroundId: draft.backgroundId,
+        title: [draft.title[0], draft.title[1]],
+        place: draft.place,
+        schedule: draft.schedule,
+        highlight: draft.highlight,
+        note: draft.note,
+        contactLabel: draft.contactLabel,
+        contactPhone: draft.contactPhone,
+        qrUrl: draft.qrUrl,
+        qrLabel: draft.qrLabel,
+        signatureName: draft.signatureName,
+        signatureRole: draft.signatureRole,
+      };
     }
   } catch {
     // Browsers can block local storage or hold an unreadable draft.
