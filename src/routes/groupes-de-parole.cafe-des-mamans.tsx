@@ -4,6 +4,7 @@ import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { Heading } from "@/components/Heading";
 import { Shape } from "@/components/Shape";
+import { TextAnchor } from "@/components/TextLink";
 import { pageHead } from "@/seo";
 
 export const Route = createFileRoute("/groupes-de-parole/cafe-des-mamans")({
@@ -68,8 +69,15 @@ function Page() {
             Qui t’accueille ?
           </Heading>
           <p className="text-lg leading-relaxed">
-            Laurence Charloteaux, infirmière pédiatrique, et Camille Paquot, psychologue
-            clinicienne, animent ensemble ce cercle de parole.
+            <TextAnchor
+              href="https://www.laurencecharloteaux.be/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Laurence Charloteaux
+            </TextAnchor>
+            , infirmière pédiatrique, et Camille Paquot, psychologue clinicienne, animent ensemble
+            ce cercle de parole.
           </p>
           {meetings && next && (
             <>
