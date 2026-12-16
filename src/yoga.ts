@@ -17,7 +17,7 @@ export const yoga = {
   ],
   training: {
     title: "À propos de ma formation",
-    text: "Je suis actuellement en formation à l’enseignement du Viniyoga chez Mitra ASBL. Les cours que je propose sont supervisés par mon professeur, afin de vous accompagner dans une pratique adaptée, progressive et respectueuse des principes du Viniyoga.",
+    text: "Je me forme au Viniyoga chez Mitra ASBL à Bruxelles (2025-2029). Les cours que je propose sont supervisés par mon professeur, afin de vous accompagner dans une pratique adaptée, progressive et respectueuse des principes du Viniyoga. Je me forme également au Yoga Thérapeutique chez Mitra ASBL avec le Dr. Kausthub Desikachar (2026-2029).",
   },
   schedule: "Tous les mardis de 12\u00a0h\u00a015 à 13\u00a0h\u00a015",
   location: pepsPerinat,
