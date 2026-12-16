@@ -1,7 +1,9 @@
 import { Link, linkOptions, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { cafe, useCafeMeetings } from "@/cafeDesMamans";
 import { phone } from "@/constants";
 import { BookingLink } from "@/components/BookingLink";
+import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { EmailLink } from "@/components/EmailLink";
 import { Logo } from "@/components/Logo";
@@ -12,6 +14,7 @@ const navigation = [
     label: "Consultations",
     link: linkOptions({ to: "/consultations" }),
   },
+  { path: cafe.path, label: "Groupe de parole", link: linkOptions({ to: cafe.path }) },
   { path: "/yoga", label: "Yoga", link: linkOptions({ to: "/yoga" }) },
   { path: "/a-propos", label: "À propos", link: linkOptions({ to: "/a-propos" }) },
   {
@@ -20,6 +23,27 @@ const navigation = [
     link: linkOptions({ to: "/infos-pratiques" }),
   },
 ];
+
+const buttonSize =
+  "w-49 max-sm:w-26 max-sm:px-2 max-sm:py-2 max-sm:text-sm lg:max-[70rem]:w-36 lg:max-[70rem]:px-4";
+const shortLabel = "hidden max-sm:inline lg:max-[70rem]:inline";
+const fullLabel = "max-sm:hidden lg:max-[70rem]:hidden";
+
+function CafeButton() {
+  const meetings = useCafeMeetings();
+  return (
+    <Button className={buttonSize} href={cafe.phone.href}>
+      {meetings?.length === 0 ? (
+        "Appeler l’ONE"
+      ) : (
+        <>
+          <span className={shortLabel}>S’inscrire</span>
+          <span className={fullLabel}>S’inscrire au Café</span>
+        </>
+      )}
+    </Button>
+  );
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -52,7 +76,7 @@ export function Header() {
         className="group flex rounded-full"
       >
         <span
-          className={`rounded-full px-4 py-2 font-medium transition-colors ${active ? "bg-mustard-light" : "group-hover:bg-lilac"}`}
+          className={`rounded-full px-4 py-2 font-medium transition-colors lg:max-[70rem]:px-3 ${active ? "bg-mustard-light" : "group-hover:bg-lilac"}`}
         >
           {label}
         </span>
@@ -61,16 +85,20 @@ export function Header() {
   });
   return (
     <header className="sticky top-0 z-20 bg-white">
-      <Container className="flex items-center justify-between gap-4 py-4">
-        <Logo />
+      <Container className="flex items-center justify-between gap-2 py-4 sm:gap-4">
+        <Logo textClassName="max-[22.5rem]:sr-only" />
         <nav aria-label="Navigation principale" className="flex items-center gap-1 max-lg:hidden">
           {links}
         </nav>
-        <div className="flex items-center gap-3">
-          <BookingLink className="max-sm:px-4 max-sm:py-2 max-sm:text-sm">
-            <span className="sm:hidden">Rendez-vous</span>
-            <span className="max-sm:hidden">Prendre rendez-vous</span>
-          </BookingLink>
+        <div className="flex items-center gap-1 sm:gap-3">
+          {pathname === cafe.path ? (
+            <CafeButton />
+          ) : (
+            <BookingLink className={buttonSize}>
+              <span className={shortLabel}>Rendez-vous</span>
+              <span className={fullLabel}>Prendre rendez-vous</span>
+            </BookingLink>
+          )}
           <button
             className="flex size-10 cursor-pointer items-center justify-center rounded-full lg:hidden"
             type="button"
