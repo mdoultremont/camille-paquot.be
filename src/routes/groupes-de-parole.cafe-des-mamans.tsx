@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { cafe, useCafeMeetings } from "@/cafeDesMamans";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
@@ -20,6 +21,67 @@ export const Route = createFileRoute("/groupes-de-parole/cafe-des-mamans")({
     }),
   component: Page,
 });
+
+function LaurenceLink() {
+  const [placement, setPlacement] = useState<"above" | "below" | null>(null);
+
+  function show(link: HTMLAnchorElement) {
+    setPlacement(link.getBoundingClientRect().top > window.innerHeight / 2 ? "above" : "below");
+  }
+
+  useEffect(() => {
+    if (!placement) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape") setPlacement(null);
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [placement]);
+
+  return (
+    <TextAnchor
+      href="https://www.laurencecharloteaux.be/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative inline-block"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") show(event.currentTarget);
+      }}
+      onPointerLeave={() => setPlacement(null)}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(":focus-visible")) show(event.currentTarget);
+      }}
+      onBlur={() => setPlacement(null)}
+    >
+      Laurence Charloteaux
+      {placement && (
+        <span
+          aria-hidden="true"
+          className={`absolute left-0 z-10 w-80 max-w-[calc(100vw-2.5rem)] ${placement === "above" ? "bottom-full pb-2" : "top-full pt-2"}`}
+        >
+          <span className="flex items-center gap-4 rounded-3xl border border-ink/10 bg-white p-4 shadow-lg">
+            <img
+              src="/images/laurence-charloteaux.webp"
+              width={72}
+              height={72}
+              alt=""
+              className="size-18 flex-none rounded-full"
+            />
+            <span className="text-base leading-snug">
+              Laurence Charloteaux
+              <span className="block text-sm font-normal text-ink-soft">
+                Infirmière pédiatrique
+              </span>
+              <span className="mt-2 block text-sm underline decoration-mustard decoration-2 underline-offset-4">
+                Voir son site ↗
+              </span>
+            </span>
+          </span>
+        </span>
+      )}
+    </TextAnchor>
+  );
+}
 
 function Page() {
   const meetings = useCafeMeetings();
@@ -69,15 +131,8 @@ function Page() {
             Qui t’accueille ?
           </Heading>
           <p className="text-lg leading-relaxed">
-            <TextAnchor
-              href="https://www.laurencecharloteaux.be/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Laurence Charloteaux
-            </TextAnchor>
-            , infirmière pédiatrique, et Camille Paquot, psychologue clinicienne, animent ensemble
-            ce cercle de parole.
+            <LaurenceLink />, infirmière pédiatrique, et Camille Paquot, psychologue clinicienne,
+            animent ensemble ce cercle de parole.
           </p>
           {meetings && next && (
             <>
