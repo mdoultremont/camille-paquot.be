@@ -89,7 +89,7 @@ function Page() {
                       />
                       {meeting.day}
                     </time>
-                    <span className="font-semibold">{meeting.time}</span>
+                    <span className="font-semibold tabular-nums">{meeting.time}</span>
                   </li>
                 ))}
               </ul>
@@ -107,7 +107,7 @@ function Page() {
                 >
                   {next.day} {next.year}
                 </time>
-                <p className="text-lg">De {next.time} à Schaerbeek</p>
+                <p className="text-lg tabular-nums">De {next.time} à Schaerbeek</p>
               </div>
             ) : (
               finished && (
