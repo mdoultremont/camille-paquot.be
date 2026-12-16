@@ -16,11 +16,11 @@ export function LogoMark({ className = "size-10" }: { className?: string }) {
   );
 }
 
-export function Logo() {
+export function Logo({ textClassName = "" }: { textClassName?: string }) {
   return (
     <Link to="/" className="group flex items-center gap-3">
       <LogoMark className="size-9 flex-none sm:size-10" />
-      <span className="leading-tight">
+      <span className={`leading-tight ${textClassName}`}>
         <span className="block text-lg font-extrabold tracking-tight whitespace-nowrap sm:text-xl">
           Camille Paquot
         </span>

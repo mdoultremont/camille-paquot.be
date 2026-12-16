@@ -20,6 +20,7 @@ import { Route as YogaRouteImport } from './routes/yoga'
 import { Route as AccompagnementSplatRouteImport } from './routes/accompagnement.$'
 import { Route as ConsultationsIndexRouteImport } from './routes/consultations.index'
 import { Route as ConsultationsServiceRouteImport } from './routes/consultations.$service'
+import { Route as GroupesDeParoleCafeDesMamansRouteImport } from './routes/groupes-de-parole.cafe-des-mamans'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsFlyerRouteImport } from './routes/tools.flyer'
 
@@ -78,6 +79,12 @@ const ConsultationsServiceRoute = ConsultationsServiceRouteImport.update({
   path: '/consultations/$service',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GroupesDeParoleCafeDesMamansRoute =
+  GroupesDeParoleCafeDesMamansRouteImport.update({
+    id: '/groupes-de-parole/cafe-des-mamans',
+    path: '/groupes-de-parole/cafe-des-mamans',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/yoga': typeof YogaRoute
   '/accompagnement/$': typeof AccompagnementSplatRoute
   '/consultations/$service': typeof ConsultationsServiceRoute
+  '/groupes-de-parole/cafe-des-mamans': typeof GroupesDeParoleCafeDesMamansRoute
   '/tools/flyer': typeof ToolsFlyerRoute
   '/consultations/': typeof ConsultationsIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -115,6 +123,7 @@ export interface FileRoutesByTo {
   '/yoga': typeof YogaRoute
   '/accompagnement/$': typeof AccompagnementSplatRoute
   '/consultations/$service': typeof ConsultationsServiceRoute
+  '/groupes-de-parole/cafe-des-mamans': typeof GroupesDeParoleCafeDesMamansRoute
   '/tools/flyer': typeof ToolsFlyerRoute
   '/consultations': typeof ConsultationsIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -131,6 +140,7 @@ export interface FileRoutesById {
   '/yoga': typeof YogaRoute
   '/accompagnement/$': typeof AccompagnementSplatRoute
   '/consultations/$service': typeof ConsultationsServiceRoute
+  '/groupes-de-parole/cafe-des-mamans': typeof GroupesDeParoleCafeDesMamansRoute
   '/tools/flyer': typeof ToolsFlyerRoute
   '/consultations/': typeof ConsultationsIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/yoga'
     | '/accompagnement/$'
     | '/consultations/$service'
+    | '/groupes-de-parole/cafe-des-mamans'
     | '/tools/flyer'
     | '/consultations/'
     | '/tools/'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/yoga'
     | '/accompagnement/$'
     | '/consultations/$service'
+    | '/groupes-de-parole/cafe-des-mamans'
     | '/tools/flyer'
     | '/consultations'
     | '/tools'
@@ -178,6 +190,7 @@ export interface FileRouteTypes {
     | '/yoga'
     | '/accompagnement/$'
     | '/consultations/$service'
+    | '/groupes-de-parole/cafe-des-mamans'
     | '/tools/flyer'
     | '/consultations/'
     | '/tools/'
@@ -194,6 +207,7 @@ export interface RootRouteChildren {
   YogaRoute: typeof YogaRoute
   AccompagnementSplatRoute: typeof AccompagnementSplatRoute
   ConsultationsServiceRoute: typeof ConsultationsServiceRoute
+  GroupesDeParoleCafeDesMamansRoute: typeof GroupesDeParoleCafeDesMamansRoute
   ToolsFlyerRoute: typeof ToolsFlyerRoute
   ConsultationsIndexRoute: typeof ConsultationsIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -278,6 +292,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsultationsServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/groupes-de-parole/cafe-des-mamans': {
+      id: '/groupes-de-parole/cafe-des-mamans'
+      path: '/groupes-de-parole/cafe-des-mamans'
+      fullPath: '/groupes-de-parole/cafe-des-mamans'
+      preLoaderRoute: typeof GroupesDeParoleCafeDesMamansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -306,6 +327,7 @@ const rootRouteChildren: RootRouteChildren = {
   YogaRoute: YogaRoute,
   AccompagnementSplatRoute: AccompagnementSplatRoute,
   ConsultationsServiceRoute: ConsultationsServiceRoute,
+  GroupesDeParoleCafeDesMamansRoute: GroupesDeParoleCafeDesMamansRoute,
   ToolsFlyerRoute: ToolsFlyerRoute,
   ConsultationsIndexRoute: ConsultationsIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
