@@ -24,13 +24,23 @@ const navigation = [
   },
 ];
 
-const buttonSize = "max-sm:px-3 max-sm:py-2 max-sm:text-sm";
+const buttonSize =
+  "w-49 max-sm:w-26 max-sm:px-2 max-sm:py-2 max-sm:text-sm lg:max-[70rem]:w-36 lg:max-[70rem]:px-4";
+const shortLabel = "hidden max-sm:inline lg:max-[70rem]:inline";
+const fullLabel = "max-sm:hidden lg:max-[70rem]:hidden";
 
 function CafeButton() {
   const meetings = useCafeMeetings();
   return (
     <Button className={buttonSize} href={cafe.phone.href}>
-      {meetings?.length === 0 ? "Appeler l’ONE" : "S’inscrire"}
+      {meetings?.length === 0 ? (
+        "Appeler l’ONE"
+      ) : (
+        <>
+          <span className={shortLabel}>S’inscrire</span>
+          <span className={fullLabel}>S’inscrire au Café</span>
+        </>
+      )}
     </Button>
   );
 }
@@ -85,8 +95,8 @@ export function Header() {
             <CafeButton />
           ) : (
             <BookingLink className={buttonSize}>
-              <span className="hidden max-sm:inline lg:max-[70rem]:inline">Rendez-vous</span>
-              <span className="max-sm:hidden lg:max-[70rem]:hidden">Prendre rendez-vous</span>
+              <span className={shortLabel}>Rendez-vous</span>
+              <span className={fullLabel}>Prendre rendez-vous</span>
             </BookingLink>
           )}
           <button
