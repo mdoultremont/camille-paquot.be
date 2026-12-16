@@ -61,11 +61,11 @@ function LaurenceLink() {
         >
           <span className="flex items-center gap-4 rounded-3xl border border-ink/10 bg-white p-4 shadow-lg">
             <img
-              src="/images/laurence-charloteaux.webp"
+              src="/images/laurence-charloteaux-logo.webp"
               width={72}
               height={72}
               alt=""
-              className="size-18 flex-none rounded-full"
+              className="size-18 flex-none object-contain"
             />
             <span className="text-base leading-snug">
               Laurence Charloteaux
